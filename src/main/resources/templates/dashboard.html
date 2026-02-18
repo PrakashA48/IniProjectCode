@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>API Health Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>API Health & Performance Monitor</h2>
+<table border="1">
+    <tr><th>API</th><th>Status</th><th>Response Time (ms)</th><th>Checked At</th><th>Error</th></tr>
+    <tr th:each="rec : ${records}">
+        <td th:text="${rec.apiName}"></td>
+        <td th:text="${rec.healthy} ? 'Healthy' : 'Unhealthy'"></td>
+        <td th:text="${rec.responseTimeMs}"></td>
+        <td th:text="${rec.checkedAt}"></td>
+        <td th:text="${rec.errorMessage}"></td>
+    </tr>
+</table>
+<canvas id="chart"></canvas>
+<script>
+// Chart rendering can be enhanced to use real data via Thymeleaf if needed
+const ctx = document.getElementById('chart');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Run1','Run2','Run3'],
+    datasets: [{
+      label: 'Response Time (ms)',
+      data: [200,350,280]
+    }]
+  }
+});
+</script>
+</body>
+</html>
